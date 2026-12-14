@@ -314,12 +314,13 @@ const ST=[["🥊","Times we fought",32],["🩹","Times we fixed it",32],["🗣�
 const sgrid=document.getElementById('stats');
 ST.forEach(([e,l,v,x=""])=>{const num=typeof v=='number';const d=document.createElement('div');d.className='st reveal';d.innerHTML=`<div class="em">${e}</div><div class="n">${num?0:v}${num?x:''}</div><div class="l">${l}${num?'':'<br><i>'+x+'</i>'}</div>`;sgrid.appendChild(d);if(num){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();const n=d.querySelector('.n'),t0=performance.now();(function u(t){const p=Math.min(1,(t-t0)/1800);n.textContent=Math.round(v*p)+x;if(p<1)requestAnimationFrame(u)})(t0)}},{threshold:.6}).observe(d)}io.observe(d)});
 
+const SONG_BASE="songs/"; // folder name in your repo; change it if yours is different
 const SONGS=[
- {title:"Song 1",src:""},
- {title:"Song 2",src:""},
- {title:"Song 3",src:""},
- {title:"Song 4",src:""},
- {title:"Song 5",src:""}
+  {title:"Song 1",src:SONG_BASE+"song1.mp3"},
+  {title:"Song 2",src:SONG_BASE+"song2.mp3"},
+  {title:"Song 3",src:SONG_BASE+"song3.mp3"},
+  {title:"Song 4",src:SONG_BASE+"song4.mp3"},
+  {title:"Song 5",src:SONG_BASE+"song5.mp3"}
 ];
 const ACTIVE_SONGS=SONGS.filter(x=>x.src&&x.src.trim());
 if(ACTIVE_SONGS.length){
