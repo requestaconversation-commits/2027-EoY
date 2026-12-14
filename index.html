@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Our year, in a few pages</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;1,400&family=Caveat:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff4ee;--bg2:#ffe3e6;--ink:#3b2431;--soft:#7d5a6a;--card:#fffafa;--her:#e0457b;--him:#3f7fd9;--acc:#d98a2b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#150d1c;--bg2:#2a1330;--ink:#fbeaf0;--soft:#c9a3b6;--card:#2b1a33;--her:#ff6fa3;--him:#6fb0ff;--acc:#ffc46b}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:linear-gradient(var(--bg),var(--bg2));color:var(--ink);font-family:'Fraunces',Georgia,serif;overflow-x:hidden}
+section{min-height:100vh;padding:56px 20px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+h1{font-size:clamp(34px,9vw,64px);font-weight:600;margin:0 0 12px;line-height:1.1}
+h2{font-size:clamp(26px,6vw,40px);font-weight:600;margin:0 0 6px}
+p.sub,.hint{color:var(--soft);font-style:italic;margin:6px 0 18px}
+.script{font-family:'Caveat',cursive,Georgia;font-size:26px;color:var(--acc)}
+.reveal{opacity:0;transform:translateY(26px);transition:1s ease}
+.reveal.in{opacity:1;transform:none}
+.float{position:fixed;bottom:-40px;pointer-events:none;animation:up linear forwards;z-index:0}
+@keyframes up{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+button{font:inherit;background:var(--her);color:#fff;border:0;border-radius:99px;padding:10px 22px;cursor:pointer;margin-top:14px}
+/* cards */
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;padding:10px 8vw 24px;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.card{flex:0 0 min(82vw,340px);height:440px;perspective:1200px;scroll-snap-align:center;cursor:pointer}
+.in2{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,1.2,.4,1);transform-style:preserve-3d}
+.card.flip .in2{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:24px;background:var(--card);box-shadow:0 14px 40px #0003;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;overflow:hidden}
+.back{transform:rotateY(180deg);justify-content:flex-start;text-align:left;align-items:stretch;font-size:16px;line-height:1.5}
+.front .yr{font-size:58px;color:var(--her);font-weight:600}
+.shot{border:2px dashed var(--soft);border-radius:12px;color:var(--soft);font-size:13px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;min-height:90px}
+.back span{overflow:auto;flex:1;margin-top:8px;white-space:pre-line}
+/* evidence */
+.pol{display:flex;flex-wrap:wrap;gap:22px;justify-content:center;margin-top:20px}
+.pol div{width:210px;background:var(--card);padding:12px;box-shadow:0 10px 28px #0003;transform:rotate(var(--r));transition:.4s;display:flex;flex-direction:column;gap:6px}
+.pol div:hover{transform:rotate(0) scale(1.06)}
+.pol .shot{flex:1}
+.pol small{font-family:'Caveat',cursive;font-size:18px}
+.stamp{border:4px solid var(--her);color:var(--her);padding:2px 14px;font-weight:600;letter-spacing:3px;transform:rotate(-6deg);display:inline-block;margin-bottom:8px;opacity:0;transition:.5s .6s;transform-origin:center}
+.in .stamp,.stamp.in{opacity:1;transform:rotate(-6deg) scale(1)}
+.b{padding:7px 11px;border-radius:14px;font-size:13px;max-width:88%;text-align:left;line-height:1.35}.b.her{background:var(--her);color:#fff;align-self:flex-start}.b.him{background:var(--him);color:#fff;align-self:flex-end}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:560px;width:100%;margin-top:14px}.st{background:var(--card);border-radius:18px;padding:16px 10px;box-shadow:0 8px 24px #0002}.st:last-child{grid-column:1/-1}.st .em{font-size:28px}.st .n{font-size:34px;font-weight:600;color:var(--her)}.st .l{font-size:14px;color:var(--soft)}
+.song{display:inline-block;margin-top:6px;color:var(--her);text-decoration:none;border:1.5px solid var(--her);border-radius:99px;padding:8px 18px;font-size:15px}
+/* graph */
+canvas{width:100%;max-width:760px;height:340px;display:block}
+#cap{min-height:60px;font-size:20px;transition:opacity .5s}
+.letter{max-width:480px;text-align:left;line-height:1.75;font-size:18px}
+.letter p{margin:0 0 14px}
+
+.cine{position:relative;max-width:660px;width:100%;border-radius:18px;overflow:hidden;box-shadow:0 14px 40px #0004;background:#000}
+.cine svg{display:block;width:100%;height:auto}
+#mvcap{position:absolute;left:0;right:0;bottom:6px;text-align:center;color:#fff;font-size:18px;padding:18px 14px 10px;background:linear-gradient(transparent,#000a);transition:opacity .4s;text-shadow:0 1px 4px #000}
+#mvbar{position:absolute;left:0;bottom:0;height:4px;width:100%;background:#fff3}#mvbar i{display:block;height:100%;width:0;background:var(--her)}
+#mvplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0}
+.mvs{opacity:0;transition:opacity .7s}.mvs.on{opacity:1}
+.stk line{stroke-width:5;stroke-linecap:round}
+@keyframes mvsun{from{transform:translateY(70px)}to{transform:translateY(0)}}
+.sA.on .sunr{animation:mvsun 6s ease-out both}
+@keyframes mvshake{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(14deg)}}
+.sA.on .alarm{animation:mvshake .35s 1.2s 6;transform-box:fill-box;transform-origin:center}
+@keyframes mvstir{0%,100%{transform:rotate(0)}50%{transform:rotate(-9deg)}}
+.sA.on .hd{animation:mvstir 1s 3s 1;transform-box:fill-box;transform-origin:center}
+.sA .hh2{transition:transform 1.2s}.sA.dnd .hh2{transform:translate(-104px,-26px)}
+.sA .sign{opacity:0;transition:opacity .5s}.sA.dnd .sign{opacity:1}
+.sA .dim{opacity:0;transition:opacity 1.2s}.sA.dnd .dim{opacity:.3}
+@keyframes mvbump{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.sA.dnd .blk{animation:mvbump .55s infinite}
+@keyframes mvfeet{to{transform:translateY(-4px)}}
+.sA .feet{opacity:0;transition:opacity .6s}.sA.dnd .feet{opacity:1;animation:mvfeet .5s infinite alternate}
+@keyframes mvrise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-90px);opacity:0}}
+.sA .h{opacity:0}.sA.dnd .h{animation:mvrise 2.2s ease-out infinite}
+@keyframes mvfade{to{opacity:1}}
+.sB .later{opacity:0}.sB.on .later{animation:mvfade 1s 1.3s both}
+@keyframes mvdrift{from{transform:translateX(-30px)}to{transform:translateX(30px)}}
+.sC .cl{animation:mvdrift 8s ease-in-out infinite alternate}
+@keyframes mvsteam{0%{opacity:0;transform:translateY(4px)}50%{opacity:.9}100%{opacity:0;transform:translateY(-12px)}}
+.sC .st{animation:mvsteam 2s infinite}
+.lg{transform-box:fill-box;transform-origin:50% 0}
+@keyframes mvleg{from{transform:rotate(-26deg)}to{transform:rotate(26deg)}}
+.walking .lg.a{animation:mvleg .45s infinite alternate}.walking .lg.b{animation:mvleg .45s infinite alternate-reverse}
+@keyframes mvwalk{from{transform:translateX(-200px)}to{transform:translateX(640px)}}
+.sD.on .walk{animation:mvwalk 7.2s linear .3s both}
+@keyframes mvbob{50%{transform:translateY(-4px)}}
+.sD .bob{animation:mvbob .5s infinite}
+.wash{transform-box:fill-box;transform-origin:0 0;animation:mvwash .6s infinite alternate}
+@keyframes mvwash{from{transform:rotate(-10deg)}to{transform:rotate(14deg)}}
+.bub{animation:mvbub 2.4s infinite}
+@keyframes mvbub{0%{transform:translateY(0);opacity:0}30%{opacity:.9}100%{transform:translateY(-26px);opacity:0}}
+.drum{transform-box:fill-box;transform-origin:center;animation:mvspin 1.6s linear infinite}
+@keyframes mvspin{to{transform:rotate(360deg)}}
+.sway{transform-box:fill-box;transform-origin:50% 0;animation:mvsway 2s ease-in-out infinite alternate}
+@keyframes mvsway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.tw{animation:mvtw 2s infinite alternate}
+@keyframes mvtw{from{opacity:.3}to{opacity:1}}
+.shoot{animation:mvshoot 4s 1.5s infinite;opacity:0}
+@keyframes mvshoot{0%{transform:translate(0,0);opacity:0}5%{opacity:1}30%{transform:translate(-170px,95px);opacity:0}100%{opacity:0}}
+
+#mvsnd{position:absolute;top:10px;right:10px;margin:0;padding:6px 12px;font-size:13px;background:#000a;z-index:3}
+.sAn.on .alarm{animation:none}
+.hb{transform-box:fill-box}
+@keyframes mvbang{50%{transform:translateX(-4px)}}.sA.dnd .hb{animation:mvbang .55s infinite}
+.pic{transform-box:fill-box;transform-origin:50% 0}
+@keyframes mvpic{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}.sA.dnd .pic{animation:mvpic .55s infinite alternate}
+@keyframes mvfly{to{transform:translate(120px,120px) rotate(50deg);opacity:0}}.sA.dnd .fly{animation:mvfly 1.4s .8s ease-in forwards}
+@keyframes mvbedj{0%,100%{transform:translateX(0)}25%{transform:translateX(-2px)}75%{transform:translateX(2px)}}.sA.dnd .bedg{animation:mvbedj .55s infinite}
+.sfx{opacity:0;font-weight:700;font-size:16px;fill:#e0457b}
+@keyframes mvsfx{0%{opacity:0;transform:translateY(6px)}20%,70%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}
+.sA.dnd .sfx.a{animation:mvsfx .55s infinite}.sA.dnd .sfx.b{animation:mvsfx .55s .275s infinite}
+
+.gnote{max-width:480px;line-height:1.65;font-size:17px;margin:0 0 16px}
+.th{opacity:0;transform-box:fill-box;transform-origin:center}
+@keyframes mvthrow{0%{opacity:0;transform:translate(0,0) rotate(0)}10%{opacity:1}100%{opacity:1;transform:translate(var(--dx),var(--dy)) rotate(var(--r))}}
+.sA.dnd .th{animation:mvthrow .9s ease-out forwards}
+.kiss{opacity:0}.sA.dnd .kiss{animation:mvrise 2.2s .2s ease-out infinite}
+
+.sA .arms{opacity:0;transition:opacity .6s}.sA.cud .arms{opacity:1}
+.sA.cud .hh2{transform:translate(-62px,-2px)}
+.sA.cud .kiss{animation:mvrise 1.8s ease-out infinite}.sA.cud .h{animation:mvrise 2.2s ease-out infinite}
+</style></head><body>
+
+<section id="s0">
+  <div class="script reveal">for you, my love</div>
+  <h1 class="reveal">Our year,<br>in a few pages</h1>
+  <p class="sub reveal">scroll slowly &mdash; there&rsquo;s a little story ↓</p>
+  <a class="song reveal" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=Tum+Na+Ho+Ashir+Wajah">♪ play our song while you read</a>
+</section>
+
+<section>
+  <h2 class="reveal">Pages from us</h2>
+  <p class="hint reveal">swipe →  &nbsp;and tap a card to flip it</p>
+  <div class="rail reveal" id="rail"></div>
+</section>
+
+<section id="ev">
+  <div class="stamp">EVIDENCE</div>
+  <h2 class="reveal">Proof of flirting</h2>
+  <p class="sub reveal">the receipts. all admissible in court.</p>
+  <div class="pol" id="pol"></div>
+</section>
+
+<section id="gs">
+  <h2 class="reveal">Us, over time</h2>
+  <p class="sub reveal">a very scientific graph</p>
+  <p class="gnote reveal" style="white-space:pre-line">being an engineer, to demonstrate that little fights or even big hard conversations don't matter v much in the waseey-tar meanings of life, i present to u a scientific graph to explain a v simple life concept: PERSPECTIVE.
+
+i assume u are smart enough to understand and the graph is self-explanatory.</p>
+  <canvas id="cv"></canvas>
+  <div id="cap">&nbsp;</div>
+  <button id="re" style="display:none">watch again ↺</button>
+</section>
+
+<section>
+  <h2 class="reveal">This year, by the numbers</h2>
+  <p class="sub reveal">100% accurate, peer-reviewed by nobody</p>
+  <div class="stats" id="stats"></div>
+</section>
+
+<section>
+  <div class="script reveal">for 2026</div>
+  <div class="letter reveal" id="letter">
+    <p>Dear Zarah,</p>
+    <p>so i have written a lot previously, and this is now 8th of December, and i'm sad bcs of yesterday (Sunday morning lunch with the besties), and i'm at work and arham is at ur place, and it feels like u are so far away, and i just want to feel ur presence in life, but i can't. i feel so hard to love and difficult to choose, i feel confused, but as i have told you, love doesn't show up only in the good days but also the bad days. so on this very bad of my life, im about to write alot bcs what better way than to channel my grief into a good thing.</p>
+    <p>so my dear Zarah, please forgive me if i may repeat something, but i want to say life will be good, i see the good things in life. maybe not instantly, but 2026 has given me a lot of reasons to believe this is real, this is as real as it gets. it may be messy, but it's valuable. this mess is my gift, this mess is my blessing, and i'm so grateful to be able to sort this mess out with you—not bcs i like mess, but maybe bcs the mess is inevitable and i like sorting it out with you.</p>
+    <p>i also think that maybe 2026 was not all what u had expected it to be, but i would say that's okay. the key takeaway is we are here, we had our difficult times, we had our good times, we have showed up for each other, and that matters more than anything else.</p>
+    <p>focusing on the good things about 2026, i could name many, but by far my greatest blessing in life has been you. when i count my blessings, i count you twice. so i would just like to thank u for ur presence in life—it is the presence and manifestation of everything that is good in life. good day, bad day, i'll be here, and i'll love u the same, perhaps even more. ending with, 'personally i would like to be ur friend in 2027 too', maybe maybe maybe.</p>
+    <p>Always yours,<br>Abd</p>
+  </div>
+</section>
+
+<section>
+  <div class="script reveal">for 2027 and all the years to come</div>
+  <div class="letter reveal">
+    <p>Dear Zarah,</p>
+    <p>umm this is going to be the hardest to verbalize, so i am starting this in November right now, but i don't think i'll be able to finish this anytime soon. bcs yes now its december 15th and im writing this again. and you know this has been a difficult time for me (maybe also u), not entirely in terms of our relationship but maybe a little. it's no surprise over the past few weeks, ive felt unloved, unseen, unchosen, even if so momentarily and we have talked about it. u have brought up ur concerns, i have brought up mine, and maybe i have alr written somewhere that it is okay to not have figured out everything as long as we have hope to figure it out. i see life with you the same way as day 01, and i may be hurt n would have wanted things differently but i want to be fair and honest about my feelings for us. i don’t want it to be clouded bcs of an experience of max 20 days bcs i believe this will be over. i have alot to discuss and say to u about future compromises, about our outlook on life and everything and i also know that u know maybe u also have alot to say bcs maybe u are being the rock right now. and i want u to be clear about cage n trust n all the other things. but ill tell u what i keep telling myself; its not perfect, it was never meant to be perfect, and that its just a phase. and u know me, we will address the elephant in the room but for now, ill try to focus on the bigger picture, and what everything (esp u) mean to me in the grand scheme of things aka our life, and i will try to look at 2027 from the same lens. </p>
+    <p>first things first, i wish that 2027 is v nice and kind to you, your family, to everyone you hold close to heart. i hope and pray that u get to keep all the nice and cute things u want for urself in life. i wish u the very best of health and spirits. i wish that u rediscover ur academic potential. i wish for u to excel in ur career ambitions. i wish the best for u in all spheres of life, with or without me, bcs that is the first pillar of love for me.</p>
+<p>(addition from 14th Decemeber, 2026) hi so what i want to add is that it looks like we might be outsorucing some hard conversations for 2027, and so i just wish to tell you that i hope and promise each other to get thru them also. the same way that we have gotten through them. and i just want to say that hard conversations don't mean that somebody needs to be sure, it just helps us communicate what the other peson's needs n wants are, and communicate them better. and i hope we continue to take them as such. could be unpleasant but i hope we keep each other's side, i trust us. goodluck to us. u may continue reading ahead. :ppp</p>
+    <p>as for us, i hope we get to do another year together. i hope i get to enjoy ur beautiful presence in my life every morning at 12pm Pakistani time, from a 'good morning' text to a stretching-in-the-sun picture, to a kajal/eyeliner question, to a 'thoughts on these clothes', to Sephora chocolate lover, to 'i got these two pants', to a simple act of 'making airfryer nuggets'. bcs they mean so much to me, u mean so much to me, u make me the happiest person in the world and i just hope that in 2027, i can make u feel close to the same.</p>
+    <p>i wish 2027 makes me fall even more in love, i wish 2027 makes me a better person for love, i wish it keeps me obsessed with the loml, as i have been since day 01. i just want to say that i love you very much in this moment, u are my favourite person, i want to do everything in life with you, and i just hope i can see 2027 as a year where i think oh mamla tou ab aur serious hogaya hai, gone case :pp</p>
+    <p>on to serious things, i wish for 2027 to bring us closer, metaphorically and literally. i wish God makes things easier for me and you in terms of our actual timeline of companionship. i wish that God wills the best for us, and blesses His mercy upon us, and makes us the best for each other. i wish i can kneel down on one knee in 2027, and look you in the eye and ask the lifelong question. and i'll do everything to make it happen, i just need your prayers and God's help. until that happens, you can think about ur answer.</p>
+    <p>happy new year to the love of my life, to the only woman ever, to the candiest of all eyes, to the funniest woman ever, to the cure to all my blue balls (among other issues), to the apple of my eyes, to the goat who feels like a goat when women tell her, to my little waqar zaka, to my favourite dj, to the woman who gives me butterflies and boners, to my companion and best friend, to my crush and to my girl now and forever — u are everything, EVERYTHING. time i spend with you, texting, talking, is my best time, and i hope i can spend more with you in 2027. personally i would love to, don't know about you. but for now i think happy new year, see u on January 01, 2027. i love you, to the moon, stars, and beyond.</p>
+    <p>Always yours,<br>Abd</p>
+  </div>
+</section>
+
+<section id="y27">
+  <div class="script reveal">(hopefully… asap)</div>
+  <h2 class="reveal">a day in our life, in the coming year/s</h2>
+  <p class="sub reveal">a (very) short movie, starring us</p>
+  <div class="cine reveal" id="cine"><svg id="mv" viewBox="0 0 640 360" role="img" aria-label="animation"></svg><div id="mvbar"><i></i></div><button id="mvplay">▶ play</button></div>
+</section>
+
+<script>
+const ME="Me", HER="You";
+// ---- edit your cards here ----
+const CARDS=[{"y": "2023", "t": "The year it started", "b": "hello and salam to zarah hamid aka the love of my fucking life. this is somewhere in October when i'm writing this, and i don't know when i will complete it and what things i'll add finally. so i don't have a lot of space to write, but i have so much to say and i'll talk my fucking heart out. so this is not the 2023 card yet, but you can read it as a general idea of what i am going to say. number 1, (now November) it's been a fucking emotional last few weeks, and i'm so overflowing with emotions and this is my outlet. number 2, words will and can never do justice to the emotions i have felt for you over the years, but i'll try my best to articulate everything, while also trying to keep it short n readable.\n\nso this is 2023 and this fine girl who i sort of have this twitter sexual tension with has texted me that she wants to ask me a question. and the question is why tf do i hate her so much. i'm confused, but haha who cares, i'm on the fucking moon bcs she just texted me. we talk, and even after the conversation has turned un-repliable, someone is trying to keep it alive. khair it ends, and a couple of months later she texts me 'hangout when' as what she claims was a prank. how it was me is a question she can't answer, and she texts other ppl too, but somehow hits it off w me. khair again, the conversation stalls and is over in a few hours. this is what i rmr, but then i was thinking recently how did we even start talking daily, and i had to dl my twt chat and turns out the prankster girl wanted to text me so bad that she texted me AGAIN (see exhibit A). and so that's how we start talking, and everyday we share an irrelevant as fuck meme as an excuse to start talking. she is pretty rude in the start, and i'm pretty rude, and the entire vibe is bullying and all. but but but do u rmr on November 26 (u will read this a month later) i showed u some ss of me n u flirting while the other was being nonchalant? yeah so there are many such instances and we can read them together some day, but that lasted for a month or so, and then the flirting is so on, and for that i've made a separate section from all the screenshots that i have gathered from our 2023-24 chats. u can see my performance and ur performance so u can conclude that i was also flirting :) which btw u think i was so nonchalant. and when i was making this and gathering evidence, i was like um bch why was she flirting w me in 2023 and why was i so blind, but yeah—somewhat admitting that maybe u flirted more than me, but not that i didn't care at all.\n\nbut it was nice—we talked about love n commitment and ielts and music and movies and masters and roles of men and women, and 3 years later i rmr it as something that was v real, v human, and also v intense in terms of the tension that i (personally) thought about it so much. we had some fights, with zero commitment, and still fixed it btw idk why tho, but yeah: foundation year, good year, really helpful in seeing clarity in life and what u would need from a potential partner in life (thinking from a 2026 lens) bcs if it was not good then maybe nothing would exist. that's it for 2023."}, {"y": "2024", "t": "The quiet year", "b": "idk what i should type about 2024. the start was nice, building on 2023, until February 19. all was good, better even. and then sth happened that shouldn't have. and i hate it, i hate whenever i think about it—i think i didn't even dislike nc during actual nc as much as i hate it now. it was just not a good time at all now that i think of it, and it is my least favourite topic to discuss. so unfortunately i will not be saying a lot about it. maybe we can assume that our real lore started from 2025 and nobody cared about anybody until then, and that is a thought i can live with.\n\nanyways, i wish that 2024 would have been nicer—life would have looked different than it is now, maybe—but Allah ki marzi, so that would be it for 2024."}, {"y": "2025", "t": "Finding our way back", "b": "umm the year of reconciliation, finding love, and finding it in a place which felt lost. so we have already talked many times about how i texted you, and how you replied to me a day later, and everything in between. so for this i'll focus more on the things that happened after, and the intimacies that we carry till now.\n\nso for me the best and unbelievable-est part was that i met you. and not when i was within a 4km radius of u for 4 years, not when i was in a 360km radius for my whole life, not when i was in a 1000km radius in khi, but when i was fkn 5000km away in another continent. and so i'll recount that episode. Ibrahim is getting engaged and Arhum ch is in lhr at my place, and i tell him hey i need to meet zarah, and we make a plan that we attend his engagement and go to isb. now Arif is also coming from bahir and Abu Huraira is too, and everybody had to come to my place bcs all the previous times i had to go to isb. but then i tell them boys isb hi scene on bcs i have some personal shit to attend to, and khair we sit in the Daewoo and we are in isb. we pick up Arif n Abu Huraira, do some lore drop, and so the boys now know i'm meeting you. and everybody knows me as this introvert guy who doesn't care—not in a bad way, but in an 'i'm shy' way—and so they are like what changed bro, and i'm like idk what, bcs i really think and i still don't know. maybe the answer that i have is that when u know, u know: ur views change, ur ideas change, u get the confidence and the courage to maybe take that chance, and that's it. i couldn't sleep the night before, i brought a t-shirt and jeans with me, i istri, i shave, i wear clothes, and Arhum ch says u can take my car and u can pick her up and u can just have fun or do whatever u want to do in terms of mobility, and i'm like nah i'm good i think i'll respect her space, u guys can drop me and pick me up, and i'll meet her in this cafe. so i'm shit scared, i'm overthinking, bcs what do i say, bcs how tf is this happening. i mean i really really wanted it to be zarah hamid n me in a cafe, but how tf is this real. like how. khair i wait, n wait n wait, and u are late as usual, and i'm walking, i get a bottle of water, and finally finally i get the text: i am here. and i walk up and there is this tiny little girl in a white shalwar kameez walking in the door, and for a moment my heart starts beating fast and i'm like do i say salam, do i say hi, i can't shake hands surely, and she just smiles and says assalamualaikum and now i'm the sub. and i take her to the table, and we get some coffee. she gets hot, i get cold, we get sth to eat, and honestly idk what we talked about bcs what do u talk about on a first date—i just rmr the upside down pout, and 'no u are not annoying' and the loud hassi attacks she is having, and the arguments she is having w me. 4 hours have never felt shorter, and it's time to leave. she hands me an envelope, and i feel bad for not writing her sth. i put it in my pocket, she leaves, i wave her bye. Arhum ch comes, picks me up, and i'm in the car trying to read the letter bcs i can't wait, and he asks what this is and i say she wrote me a letter and he says wow happy for u bhai ab tou pakka hi samajh. khair i go back to lahore and Germany eventually, but i always rmr this as a v nice n respectful interaction.\n\nnow onto more things in 2025: i think the start for me was really bad and i won't mention it, but it had a lot of fights due to MS n ARA and we have talked about them a lot a lot, and i don't want to make u or myself feel bad on this day. khair time passes, May 2025 was also bad—idk if we were locked in, but not so nice. but barri eid period v nice, sexual tension is starting to build, the woman that i had idolized in my mind is looking more and more like a real human being and i'm starting to imagine my life with her. khair i really like this period, we fight we fix, there are many conversations, many little acts of service, our first call, the portal thing, and it's just us trying to adapt each other into our lives, and God is making space in our little hearts to accommodate the other person. fights are still v trivial, not many hard conversations, but fights nonetheless and we stay and we fix.\n\nand u also made me a birthday presentation and so that was when i thought hmmmm this is definitely serious. and our talks over ur helix piercing n ttk rants n clothes talk n whatnot. but this is about it for 2025—u can say building year, also commitment, but still v much room to grow."}, {"y": "2026", "t": "The hard, honest year", "b": "come 2026, this year, and i have a lot to say. i think the start was nice and all, and we still had a really good time, but maybe when i write this i'm biased and all, and so i remember it as a year full of fights and hard conversations and everything. and maybe im also going to write this on multiple days (for example this is dec 15) so maybe you will see a change in my views throughout the text. maybe not, im also trying to see when im in the trenches, im anxious, what do i feel about love. so today is monday and im feeling awful we just had the cage conversation and i feel so anxious, but ill write down by honest feelings. point being, i hope my love is fair and just on a sunny day and a rainy day. \nand so for this year, i have my grief—it always makes me sad to think that i had a year to spend with someone i love and we have fought the entire year. and u know what, we have fixed it, but i always thought nothing is going to bring that time back.\n\nand during this wave of seasonal depression i kept thinking about it, i really was sad and i had intrusive thoughts that there is so much love here, and yet we have had so many fights. so so so many. to an extent where i have been v disappointed in us and u have been v disappointed in us, to the point where we said oh make a decision or we have to think about the future. and i've put them in the past, and we have moved on, and everyday there is a new topic, a new intrusive thought. and this is v recent and we are not fighting, we have fixed everything, and i'm thinking about the past and istg i haven't thought about the past this much in 2 years, but idk at random times the past fights come to my mind and then i'm fkn sad. so i start praying to God, i start making dua to Allah miyan to make it easier for us and will for us whatever is in our best interests, and to remove these thoughts from my mind. i start praying and praying and praying regularly, 5 times, after so long in my life. and then it occurs to me on a random Thursday: what if this is God's way of acceptance? what if we are having all these hard conversations bcs when God wants to give u sth, he prepares u for it? i prayed to God to just make it happen for me and i told my mom (the second time) and she said if it brings u closer to God, maybe it's meant to happen and jab Allah ne dena hota hai tabhi wo maangnay ki taufeeq deta hai. and so i realized what if it's God's way of acceptance, bcs u know i believe and i say it to u all the time too that before it gets better, it gets worse. when Allah Miyan wants to give u sth in life, he prepares u and ur heart for it, right. maybe a good example is i wanted to go to Germany since grade 12 and i wanted it so bad, but i had never been away from home. so God put me thru isb n then khi and eventually trained me so i could be independent here all alone. and if u apply the same logic here, i've made my peace w trust in God that he is going to make it happen for me (and u) soon—bcs what if all this grief and thoughts and hard conversations are preparing me and u and our hearts to unite in a way that we have nothing from the past to talk about, nothing from each other's past, nothing from each other's boundaries, we have had these conversations so that maybe God could help us get to know each other's wants n needs, and u know maybe later in life we don't have to discuss the basics, we don't have to discuss the past bcs our hearts will be clear and we have nothing to talk about but our present and our future. so i say this with no shame that this grief is my gift and my prayers from God, answered. and i'll persevere through it, for a chance to see us together on the other side. and i would tell you the same: all these conversations about opp gender friends, about MS ARA intervention in our lives, about clothes, about obedience, about surrendering, about my past or ur past during nc, are a gift; they are an opportunity to go thru everything before d-day and i would like to say we have got thru them v well bcs the other day u said to me ‘abd i want to be honest w u even if it's bad’ and maybe u didn't feel this way always bcs u'd think omg what if this hurts him, but now u do, and it really means alot to me. and ill also say we might not have figured out everything yet, but the last few months give me hope; hope in us, bcs maybe we have never had such a difficult time in our relationship to an extent where u have to prove urself to me by sending a screenshot, or i have to feel like verbal reassurance isn't working for me, but how we got out of everything gives me hope. hope that we can figure this out. we might not be compatible 100% but maybe we have the capacity to make it work. and so far we have made it work well and for that im proud of us. and so maybe the silver lining in all this conversation and grief is that it prepares us for a better tmr. and the other day u also said ‘i love u more than i loved u in 23, 24, 25’ and my answer is the same. despite all the sad n hurt n hard n whatever im going through right now, i love u more than ever now. so maybe this really is God's acceptance and i invite u to this perspective. and so thank u for having these conversations with me and not leaving when the going got tough.\n\n2026 was also nice though—we did a lot more personal talks, fit checks, grwm, butt jokes (i love u n ur butt saying after long), dihh jokes and whatnot. we also met in a much more srs committed way and i loved that u got me gifts and i loved that u got daisy gifts and we laughed n took pictures and it was v nice. and i told my mom about this girl and took her onboard n all, and so it's been a v good year in ways too, and for the first time i'm sure about someone n i'll go to every end to make that happen.\n\nso i've written a lot, but i want to conclude that we had some v good things in 2026 (dates, fit checks, grwm, indecency, family lores) and we also had some bad ones (the hard conversations), but my point is that maybe the bad ones are grounds for even greater ones, maybe it's the preparatory phase, maybe God is preparing to give u all that u desire, and what's been more important is that we have stood by each other, held on tightly, unlearnt toxic things, unlearnt individuality to the point that we can say ‘hey if this thing bothers u, i'm gonna stop doing it’ (hopefully :pp) — and it means v much to me bcs the little girl that would be scared n shut off during a fight comes to me and says ‘hey if u need a hand, mine is all urs to hold’ and i think that's beautiful. life will really demand bigger things, but we have signs of going thru them together. so yes, i love u more in 2026 than i loved u in 2023, 24, 25 n thank u for ‘kinda’ liking me back and doing this with me. i hope u make up ur mind by mid 2027 :pp"}];
+const rail=document.getElementById('rail');
+CARDS.forEach(c=>{
+ const d=document.createElement('div');d.className='card';
+ d.innerHTML=`<div class="in2"><div class="face front"><div class="yr">${c.y}</div><h2>${c.t}</h2><div class="hint">tap to flip</div></div><div class="face back"><b>${c.t}</b><span>${c.b}</span></div></div>`;
+ d.onclick=()=>d.classList.toggle('flip');rail.appendChild(d);
+});
+const pol=document.getElementById('pol');
+// ---- retype your screenshots here: [who,text] ----
+const EXOLD=[
+ {d:"21 Jun 2023<br><i>after the ‘hangout when’ prank, this is where we actually started talking</i>",m:[["her","hi i need to ask a question"],["him","yessir shoot"],["her","why do you hate me"],["him","‘karachi tax’ 😭"],["him","nah man, j friendly banter"],["him","why would i hate u 😭"],["her","no wait"],["her","we are friends??"]]},
+ {d:"22 Jun 2023",m:[["him","ur my favourite youtuber"],["him","profeshnul tweeter*"],["her","AHAHAHAHA"],["her","thank youu"],["her","you have been scammed to know the true opinion"]]},
+ {d:"4 Nov 2023",m:[["her","[meme] why didn’t u tell me you’re a bad person / i’m shy lol"],["her","i had no intention to send a meme but this is so u sorry i had to"],["him","me 100% 😂"]]},
+ {d:"Nov 2023",m:[["her","i mean im nice but u know when it’s u i can’t help it"],["her","like i type one nice thing and when im typing the next im like hell no im bullying him"],["her","am i not a good person"]]},
+ {d:"14 Nov 2023",m:[["him","how was ur dayy"],["her","definitely good now"],["her","actually it was better than my expectations so it was good"],["her","fighting my urge to bully u bcs idk all of a sudden i don’t want to 😭"]]},
+ {d:"Nov 2023",m:[["her","why haven’t u called me crazy yet"],["her","it’s unreal 💯"],["him","its crazy that ur this good"],["him","does that work? ;)"],["her","BUAHHAHAHAH"],["her","need to stop smiling at texts from ppl on the internet 🙏"]]},
+ {d:"Dec 2023",m:[["her","tum ban jao young stunner"],["her","wait mei tou dono hi"],["her","sorry u are both"],["him","fuck i was literally typing this"],["him","its needs two ppl"],["him","im young"],["him","ur stunning"],["him","collab? 😭"]]},
+ {d:"27–28 Dec 2023",m:[["her","do u ever think of doing anything other than annoying me at any moment"],["him","yes"],["him","making u happy n laugh"],["her","are u a green flag"],["her","or am i seeing 1"]]},
+ {d:"30 Dec 2023",m:[["him","never annoyed me once"],["him","ye kaisa annoying hai"],["her","maybe u are ignoring the annoying"],["her","delusional maybe 😊"],["him","could never be me"]]},
+ {d:"Dec 2023",m:[["him","u deserve the world bro"],["her","no u 🙏🙏"],["him","only u"],["him","aap ko mil gaya mei wese hi khush hojaonga"],["him","ez pz"],["her","kya ho aap"]]},
+ {d:"12 Jan 2024<br><i>aankh maarna, a not-so-subtle confession</i>",m:[["him","aankh maarna is a not-so-subtle confession too"],["him","since the beginning of times jbtw"],["him","kitne friends ko aankh maarti ho? asking for research purposes"],["her","really"],["her","i thought its a just friends thing"],["her","shit yaar 😭😭😭"],["her","u r right"],["her","it’s fishy"],["her","too late anyway"]]},
+ {d:"23 Jan 2024",m:[["him","life is beautiful, beautiful"],["him","rise n shine"],["him","may the day be almost as good as u"],["her","U TOOOOO 🥹"],["her","have a gud day 🤲"]]}
+];
+const EX=[
+{d:"21–22 Jun 2023<br><i>the very first time we talked</i>",m:[["her","hi i need to ask a question"],["him","yessir shoot"],["her","why do you hate me"],["him","‘karachi tax’ 😭"],["him","nah man, j friendly banter"],["him","why would i hate u 😭"],["her","no wait"],["her","we are friends??"],["him","ur my favourite youtuber"],["him","profeshnul tweeter*"],["her","AHAHAHAHA"],["her","thank youu"],["her","you have been scammed to know the true opinion"]]},
+{d:"4 Nov 2023<br><i>how we really started talking, after the ‘hangout when’ prank</i>",m:[["her","[meme] why didn’t u tell me you’re a bad person / i’m shy lol"],["her","i had no intention to send a meme but this is so u sorry i had to"],["him","me 100% 😂"]]},
+{d:"Nov 2023",m:[["her","i mean im nice but u know when it’s u i can’t help it"],["her","like i type one nice thing and when im typing the next im like hell no im bullying him"],["her","am i not a good person"]]},
+{d:"14 Nov 2023",m:[["him","how was ur dayy"],["her","definitely good now"],["her","actually it was better than my expectations so it was good"],["her","fighting my urge to bully u bcs idk all of a sudden i don’t want to 😭"]]},
+{d:"Nov 2023",m:[["her","why haven’t u called me crazy yet"],["her","it’s unreal 💯"],["him","its crazy that ur this good"],["him","does that work? ;)"],["her","BUAHHAHAHAH"],["her","need to stop smiling at texts from ppl on the internet 🙏"]]},
+{d:"Dec 2023",m:[["her","tum ban jao young stunner"],["her","wait mei tou dono hi"],["her","sorry u are both"],["him","fuck i was literally typing this"],["him","its needs two ppl"],["him","im young"],["him","ur stunning"],["him","collab? 😭"]]},
+{d:"27–28 Dec 2023",m:[["her","do u ever think of doing anything other than annoying me at any moment"],["him","yes"],["him","making u happy n laugh"],["her","are u a green flag"],["her","or am i seeing 1"]]},
+{d:"Dec 2023",m:[["him","u deserve the world bro"],["her","no u 🙏🙏"],["him","only u"],["him","aap ko mil gaya mei wese hi khush hojaonga"],["him","ez pz"],["her","kya ho aap"]]},
+{d:"9 Jan 2024<br><i>the F1 crush saga</i>",m:[["her","f1 drivers are so cute"],["her","pakistan mei tou 😐"],["him","agreed"],["him","bhai ider ham hi jatay hain"],["him","so yea"],["him","no charles leclerc here"],["her","EXACTLY"],["her","u know me 🤣🤣"],["her","hes my crush"]]},
+{d:"Jan 2024",m:[["him","if i was a girl"],["her","we would’ve been besties"],["her","yeah"],["him","fuck it i still think he cute"],["her","🤣🤣 like he looks so model model"],["her","like actor actor"]]},
+{d:"10 Jan 2024",m:[["him","me when i meet u?"],["him","sorry 😭"],["her","yes u can"]]},
+{d:"12 Jan 2024",m:[["him","u"],["him","good morning queen"],["him","jummah mubarak"],["her","ws wr wb"],["her","n mubarak thank u ❤️"],["her","n afrernoon"]]},
+{d:"12 Jan 2024",m:[["her","same mujhe bhi"],["her","if i was a sophisticated boy"],["her","it would’ve been u"],["her","like uno comparatively sophisticated"],["him","nah"],["her","not like u r so farishta farishta"]]},
+{d:"12 Jan 2024<br><i>aankh maarna, a not-so-subtle confession</i>",m:[["him","aankh maarna is a not-so-subtle confession too"],["him","since the beginning of times jbtw"],["him","kitne friends ko aankh maarti ho? asking for research purposes"],["her","really"],["her","i thought its a just friends thing"],["her","shit yaar 😭😭😭"],["her","u r right"],["her","it’s fishy"],["her","too late anyway"]]},
+{d:"12 Jan 2024",m:[["him","mere bas mei ho"],["him","ek second bhi brake na lagay"],["him","aapki khushi ko"],["him","vroom"],["her","bas kardou"],["her","ab hogaya hai"],["her","😞😞😞😞😞😞"]]},
+{d:"Jan 2024",m:[["him","u are pretty"],["him","prettier than ayeza khan 🤣"],["her","okay souchti hun"]]},
+{d:"Jan 2024",m:[["her","how are u"],["her","im fine"],["him","yes u r fine girll"],["him","sorry 😭"],["her","🤣🤣🤣"],["him","im fine too"],["her","phissal patti smooth"]]},
+{d:"Jan 2024",m:[["him","no ur always shining"],["him","like a star"],["him","bruH"],["her","[meme] Tu Hai, Tere Ko Pata Nahi Hai, Lekin Tu Hai"],["her","back@u"],["him","roadies obsessed"],["her","riyal"],["her","mujhe inka judge banna hai"]]},
+{d:"Jan 2024",m:[["her","i know how to be at my worst"],["her","dw i can fix this"],["him","ez pz"],["him","here for it"],["him","i can handle both dw"],["her","farishta sift"],["her","Allah bhalla karay aapka 🤣"]]},
+{d:"22 Jan 2024",m:[["him","grateful today"],["her","kyun"],["her","aaj konsi khushi hai"],["him","aapki existence ki"],["him","bruh"],["her","what did i do"],["him","exist"],["her","good to see u grateful on a monday 🤣"]]},
+{d:"23 Jan 2024",m:[["him","life is beautiful, beautiful"],["him","rise n shine"],["him","may the day be almost as good as u"],["her","U TOOOOO 🥹"],["her","have a gud day 🤲"]]}
+];
+EX[8]={d:"9 Jan 2024",m:[["her","f1 drivers are so cute"],["her","pakistan mei tou 😐"],["him","bhai ider ham hi jatay hain"],["her","not too bad un 😂"],["him","u said pakistan mei tou 😐"],["her","except lhr"]]};
+EX.filter((e,i)=>![2,3,9,11,12].includes(i)).forEach((e,i)=>{const d=document.createElement('div');d.style.setProperty('--r',[-3,2,-2,3,-1,2][i%6]+'deg');d.innerHTML=e.m.map(([w,t])=>`<span class="b ${w}">${t}</span>`).join('')+`<small>Exhibit ${String.fromCharCode(65+i)} · ${e.d}</small>`;pol.appendChild(d)});
+
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.25});
+document.querySelectorAll('.reveal,.stamp').forEach(e=>io.observe(e));
+// floating hearts
+setInterval(()=>{const s=document.createElement('span');s.className='float';s.textContent=['♥','✦','♡','·'][Math.random()*4|0];s.style.left=Math.random()*100+'vw';s.style.fontSize=(12+Math.random()*20)+'px';s.style.color='var(--her)';s.style.opacity=.5;s.style.animationDuration=(7+Math.random()*7)+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),15000)},700);
+
+// ---- graph ----
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),cap=document.getElementById('cap'),re=document.getElementById('re');
+const sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+function gap(t){
+ if(t<.5)return 1-sm(t/.5);
+ if(t<1)return .03;
+ if(t<1.4)return 1.7*sm((t-1)/.4);
+ if(t<2)return 1.7;
+ if(t<3)return 1.7-1.2*sm(t-2)+.45*Math.sin((t-2)*9)*Math.sin(Math.PI*(t-2));
+ if(t<4)return .5+.4*Math.sin((t-3)*13)*Math.sin(Math.PI*(t-3));
+ return .5*Math.exp(-(t-4)*1.5);
+}
+function wob(t){const a=(.05+.3*sm((t-2)/.6)+.35*sm((t-3)/.6))*(1-.93*sm((t-4)/1.2));return a*Math.sin(t*7)}
+const CAPS=[[0,"2023 — we meet, and everything is easy."],[1,"2024 — we drift apart. No contact."],[2,"2025 — we find each other again. Ups, downs, ups."],[3,"2026 — a tough one. Big swings."],[4,"2027 — much calmer. Now, zoom out."],[7,"Look how small those dips are, from far away."]];
+const PH={her:"data:image/jpeg;base64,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",him:"data:image/jpeg;base64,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"},IM={};/* paste photo data-URIs here */
+for(const k in PH){if(PH[k]){const i=new Image();i.src=PH[k];IM[k]=i}}
+function avatar(k,x,y,col){const r=19,i=IM[k];if(i&&i.complete&&i.naturalWidth){ctx.save();ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.clip();ctx.drawImage(i,x-r,y-r,2*r,2*r);ctx.restore();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.stroke()}else{ctx.font='26px serif';ctx.textAlign='center';ctx.fillText(k=='her'?'🙋‍♀️':'🙋‍♂️',x,y+8)}}
+let W,H,dpr,start=null,raf,lastCap=-1,done=false;
+function size(){dpr=devicePixelRatio||1;W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+addEventListener('resize',size);size();
+function frame(now){
+ if(!start)start=now;const e=(now-start)/1000;
+ let xmax=4,s=1,th;
+ if(e<11.2){th=e/2.8}
+ else{const z=Math.min(1,Math.max(0,(e-12)/6)),k=sm(z);xmax=4+7*k;s=1-.96*k;th=e<12?4:xmax}
+ const cs=getComputedStyle(document.documentElement),her=cs.getPropertyValue('--her').trim(),him=cs.getPropertyValue('--him').trim(),soft=cs.getPropertyValue('--soft').trim();
+ ctx.clearRect(0,0,W,H);
+ const pad=34,U=H*.2,cy=H*.62;
+ const X=t=>pad+t/xmax*(W-2*pad);
+ const Y=(t,sign)=>cy-wob(t)*s*U*1.2+sign*gap(t)*s*U/2;
+ // axis
+ ctx.strokeStyle=soft;ctx.globalAlpha=.4;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(pad,H-26);ctx.lineTo(W-pad,H-26);ctx.stroke();
+ ctx.globalAlpha=.8;ctx.fillStyle=soft;ctx.font='12px Fraunces,Georgia,serif';ctx.textAlign='center';
+ for(let y=0;y<=xmax+.01;y++){if(xmax>7&&y%2)continue;ctx.fillText(2023+y,X(y),H-8);}
+ // lines
+ [[-1,her],[1,him]].forEach(([sg,col])=>{
+  ctx.strokeStyle=col;ctx.lineWidth=3;ctx.lineJoin='round';ctx.shadowColor=col;ctx.shadowBlur=8;ctx.globalAlpha=1;ctx.beginPath();
+  const n=Math.max(2,Math.floor(th*70));
+  for(let i=0;i<=n;i++){const t=th*i/n;const x=X(t),y=Y(t,sg);i?ctx.lineTo(x,y):ctx.moveTo(x,y)}
+  ctx.stroke();ctx.shadowBlur=0;
+  avatar(sg<0?'her':'him',X(th),Y(th,sg)-26,col);
+ });
+ ctx.font='12px Fraunces,Georgia,serif';ctx.fillStyle=her;ctx.textAlign='left';ctx.fillText(HER,pad,18);ctx.fillStyle=him;ctx.fillText(ME,pad+60,18);
+ // caption
+ let ci=0;for(let i=0;i<CAPS.length;i++){if(e<11.2?th>=CAPS[i][0]&&CAPS[i][0]<4:(CAPS[i][0]==4||(CAPS[i][0]==7&&xmax>9)))ci=i}
+ if(ci!==lastCap){lastCap=ci;cap.style.opacity=0;setTimeout(()=>{cap.textContent=CAPS[ci][1];cap.style.opacity=1},250)}
+ if(e<20)raf=requestAnimationFrame(frame);else{re.style.display='inline-block'}
+}
+function play(){cancelAnimationFrame(raf);start=null;lastCap=-1;re.style.display='none';raf=requestAnimationFrame(frame)}
+re.onclick=play;
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();play()}},{threshold:.6}).observe(cv);
+// ---- stats (edit numbers) ----
+const ST=[["🥊","Times we fought",32],["🩹","Times we fixed it",32],["🗣️","Hard conversations",50],["🎣","Times ragebaited",1000],["❤️","In-love percentage",100,"%"],["🍑","Butt n dihh jokes",107],["💋","Intimacies shared","∞","(including the indecent ones 😛)"]];
+const sgrid=document.getElementById('stats');
+ST.forEach(([e,l,v,x=""])=>{const num=typeof v=='number';const d=document.createElement('div');d.className='st reveal';d.innerHTML=`<div class="em">${e}</div><div class="n">${num?0:v}${num?x:''}</div><div class="l">${l}${num?'':'<br><i>'+x+'</i>'}</div>`;sgrid.appendChild(d);if(num){new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();const n=d.querySelector('.n'),t0=performance.now();(function u(t){const p=Math.min(1,(t-t0)/1800);n.textContent=Math.round(v*p)+x;if(p<1)requestAnimationFrame(u)})(t0)}},{threshold:.6}).observe(d)}io.observe(d)});
+
+const SONGS=[
+ {title:"Song 1",src:"songs/song1.mp3"},
+ {title:"Song 2",src:"songs/song2.mp3"},
+ {title:"Song 3",src:"songs/song3.mp3"},
+ {title:"Song 4",src:"songs/song4.mp3"},
+ {title:"Song 5",src:"songs/song5.mp3"}
+];
+const ACTIVE_SONGS=SONGS.filter(x=>x.src&&x.src.trim());
+if(ACTIVE_SONGS.length){
+ let idx=0,on=false;
+ const a=new Audio(ACTIVE_SONGS[0].src);a.volume=.6;a.loop=ACTIVE_SONGS.length===1;
+ const wrap=document.createElement('div');
+ wrap.style.cssText='position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:20;display:flex;align-items:center;gap:6px;background:var(--card);color:var(--ink);padding:5px 10px 5px 12px;border-radius:999px;box-shadow:0 8px 24px #0003;font-size:13px;max-width:calc(100vw - 28px)';
+ const lbl=document.createElement('span');
+ lbl.style.cssText='white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:130px;font-style:italic';
+ const b=document.createElement('button');
+ b.style.cssText='width:34px;height:34px;padding:0;margin:0;font-size:15px;flex:0 0 auto;display:grid;place-items:center';
+ const nxt=document.createElement('button');
+ nxt.textContent='⏭';
+ nxt.title='Next song';
+ nxt.style.cssText='width:34px;height:34px;padding:0;margin:0;font-size:14px;flex:0 0 auto;display:grid;place-items:center;background:var(--soft)';
+ wrap.appendChild(lbl);wrap.appendChild(b);
+ if(ACTIVE_SONGS.length>1)wrap.appendChild(nxt);
+ document.body.appendChild(wrap);
+ const s=document.querySelector('.song');if(s){s.removeAttribute('href');s.removeAttribute('target');s.style.cursor='pointer'}
+ const upd=()=>{
+  const cur=ACTIVE_SONGS[idx];
+  lbl.textContent=`${idx+1}/${ACTIVE_SONGS.length} · ${cur.title||('Song '+(idx+1))}`;
+  b.textContent=on?'\u275a\u275a':'\u266a';
+  if(s)s.textContent=on?`♪ pause (${cur.title||'our songs'})`:`♪ tap to play (${cur.title||'our songs'})`;
+ };
+ const loadTrack=(i,autoplay)=>{
+  idx=(i+ACTIVE_SONGS.length)%ACTIVE_SONGS.length;
+  a.src=ACTIVE_SONGS[idx].src;a.load();upd();
+  if(autoplay){a.play().then(()=>{on=true;upd()}).catch(()=>{})}
+ };
+ const t=()=>{if(on){a.pause();on=false;upd()}else{a.play().then(()=>{on=true;upd()}).catch(()=>{})}};
+ a.addEventListener('ended',()=>{loadTrack(idx+1,true)});
+ b.onclick=t;
+ nxt.onclick=()=>loadTrack(idx+1,on);
+ if(s)s.onclick=e=>{e.preventDefault();t()};
+ upd();
+}
+
+(function(){
+const svg=document.getElementById('mv'),cap=document.getElementById('mvcap'),bar=document.querySelector('#mvbar i'),btn=document.getElementById('mvplay'),cine=document.getElementById('cine');
+const FH=PH.her?'url(#hf)':'#f4c7a8',FM=PH.him?'url(#hm)':'#e9b88f';
+const L=(a,b,c2,d,c,k)=>`<line${k?` class="${k}"`:''} x1="${a}" y1="${b}" x2="${c2}" y2="${d}" style="stroke:var(--${c})"/>`;
+const S=(x,y,c,f,arms,legs)=>`<g transform="translate(${x} ${y})"><g class="stk">${L(0,17,0,62,c)}${arms||L(0,28,-17,50,c)+L(0,28,17,50,c)}${legs||L(0,62,-10,92,c,'lg a')+L(0,62,10,92,c,'lg b')}</g><circle r="19" fill="${f}" stroke="#fff" stroke-width="3"/></g>`;
+const bag=(x,y)=>`<rect x="${x}" y="${y}" width="20" height="24" rx="3" fill="#b9854f"/>`;
+const stool=cx=>`<rect x="${cx-28}" y="271" width="56" height="6" rx="3" fill="#8b5e3c"/><path d="M${cx-20} 277v24M${cx+20} 277v24" stroke="#8b5e3c" stroke-width="4"/>`;
+const hearts=[[120,0],[210,.5],[300,1],[160,1.5],[260,.8]].map(([x,d])=>`<text class="h" x="${x}" y="175" font-size="20" style="animation-delay:${d}s">❤️</text>`).join('');
+const stars=Array.from({length:36},(_,i)=>`<circle class="tw" cx="${(i*83+20)%620+10}" cy="${(i*47)%230+10}" r="${i%4?1.4:2.2}" fill="#fff" style="animation-delay:${(i%7)*.3}s"/>`).join('');
+const shirt=(x,c)=>`<g transform="translate(${x} 212)"><path class="sway" d="M0 0l-14 10 8 8 6-4v32h24v-32l6 4 8-8-14-10z" fill="${c}"/></g>`;
+const pat=(id,u)=>`<pattern id="${id}" width="1" height="1" patternContentUnits="objectBoundingBox"><image href="${u}" width="1" height="1" preserveAspectRatio="xMidYMid slice"/></pattern>`;
+const bed=n=>`<g class="mvs sA${n?' sAn':''}"><rect width="640" height="360" fill="${n?'#4a3a5c':'#f5dcc8'}"/><rect y="270" width="640" height="90" fill="${n?'#5b4636':'#c9a07c'}"/>
+<rect x="440" y="40" width="130" height="110" rx="6" fill="${n?'#1a2150':'#bfe3ff'}"/>${n?'<circle cx="540" cy="68" r="14" fill="#fff6d6"/><circle cx="480" cy="78" r="2" fill="#fff"/><circle cx="515" cy="115" r="2" fill="#fff"/>':'<g clip-path="url(#wc)"><circle class="sunr" cx="505" cy="135" r="24" fill="#ffd166"/></g>'}<path d="M505 40V150M440 95H570" stroke="#fff" stroke-width="5"/>
+<g class="pic"><rect x="250" y="60" width="64" height="50" rx="4" fill="#fff" stroke="#8b5e3c" stroke-width="5"/><path d="M258 102l18-22 14 14 10-8 12 16z" fill="#6fbf73"/></g>
+<rect x="470" y="225" width="64" height="48" rx="4" fill="#8b5e3c"/><text class="alarm" x="488" y="222" font-size="28">${n?'💡':'⏰'}</text>
+<g class="bedg"><rect class="hb" x="52" y="150" width="18" height="124" rx="6" fill="#6b4328"/><rect x="60" y="232" width="380" height="42" rx="8" fill="#8b5e3c"/><rect x="75" y="190" width="350" height="50" rx="10" fill="#fff"/>
+<rect x="90" y="158" width="84" height="34" rx="14" fill="#fff" stroke="#e8d5c4"/><rect x="196" y="158" width="84" height="34" rx="14" fill="#fff" stroke="#e8d5c4"/><rect class="fly" x="330" y="166" width="76" height="26" rx="12" fill="#fff" stroke="#e8d5c4"/>
+<circle class="hd hh1" cx="132" cy="164" r="24" fill="${FH}" stroke="#fff" stroke-width="3"/><circle class="hd hh2" cx="238" cy="164" r="24" fill="${FM}" stroke="#fff" stroke-width="3"/>
+<g class="blk"><rect x="75" y="190" width="350" height="56" rx="14" style="fill:var(--her);opacity:.85"/><rect x="75" y="208" width="350" height="10" fill="#fff" opacity=".3"/></g>
+<g class="arms stk">${L(118,194,196,180,'her')}${L(256,194,176,182,'him')}</g><g class="feet stk">${L(425,222,452,208,'her')}${L(425,234,455,226,'him')}</g></g>
+<rect class="dim" width="640" height="360" fill="#140a24"/>
+<text class="th" style="--dx:-170px;--dy:170px;--r:-50deg;animation-delay:.3s" x="250" y="140" font-size="48">🧦</text><text class="th" style="--dx:40px;--dy:165px;--r:30deg;animation-delay:.6s" x="250" y="140" font-size="48">👕</text><text class="th" style="--dx:185px;--dy:170px;--r:60deg;animation-delay:.9s" x="250" y="140" font-size="48">👖</text><text class="kiss" x="150" y="122" font-size="22">😘</text>
+<g class="sign"><rect x="40" y="70" width="124" height="44" rx="8" fill="#fff" stroke="#e0457b" stroke-width="3"/><text x="102" y="97" font-size="12" text-anchor="middle" fill="#3b2431">🔒 do not disturb</text></g>${hearts}</g>`;
+svg.innerHTML=`<defs>${pat('hf',PH.her)}${pat('hm',PH.him)}<clipPath id="wc"><rect x="440" y="40" width="130" height="110" rx="6"/></clipPath></defs>
+${bed(0)}
+<g class="mvs sC"><rect width="640" height="360" fill="#a9ddff"/><circle cx="560" cy="62" r="30" fill="#ffd166"/>
+<g class="cl"><ellipse cx="150" cy="60" rx="50" ry="16" fill="#fff"/><ellipse cx="185" cy="50" rx="34" ry="14" fill="#fff"/></g><g class="cl" style="animation-duration:11s"><ellipse cx="400" cy="95" rx="44" ry="13" fill="#fff"/></g>
+<ellipse cx="320" cy="400" rx="520" ry="170" fill="#6fbf73"/>
+<rect x="40" y="168" width="170" height="112" fill="#f4e1c7"/><polygon points="26,170 125,104 224,170" fill="#c2574b"/><rect x="104" y="212" width="38" height="68" fill="#8b5e3c"/><rect x="58" y="192" width="34" height="34" fill="#bfe3ff"/><rect x="160" y="192" width="34" height="34" fill="#bfe3ff"/>
+<rect x="390" y="262" width="52" height="7" rx="3" fill="#8b5e3c"/><rect x="413" y="269" width="6" height="40" fill="#8b5e3c"/><rect x="395" y="248" width="13" height="14" rx="3" fill="#fff"/><rect x="424" y="248" width="13" height="14" rx="3" fill="#fff"/>
+<path class="st" d="M401 244q-6-9 0-17" stroke="#fff" fill="none" stroke-width="3"/><path class="st" style="animation-delay:.7s" d="M430 244q-6-9 0-17" stroke="#fff" fill="none" stroke-width="3"/>
+${stool(365)}${stool(470)}${S(365,205,'her',FH,L(0,28,24,50,'her')+L(0,28,-8,50,'her'),L(0,62,24,62,'her')+L(24,62,24,92,'her'))}${S(470,205,'him',FM,L(0,28,-24,50,'him')+L(0,28,8,50,'him'),L(0,62,-24,62,'him')+L(-24,62,-24,92,'him'))}
+<circle cx="260" cy="305" r="5" fill="#ffb3c7"/><circle cx="290" cy="322" r="5" fill="#fff"/><circle cx="570" cy="312" r="5" fill="#ffb3c7"/></g>
+<g class="mvs sK"><rect width="640" height="360" fill="#f7e9d6"/><rect y="310" width="640" height="50" fill="#d9c0a0"/>
+<rect x="470" y="60" width="110" height="90" rx="6" fill="#bfe3ff" stroke="#fff" stroke-width="6"/><circle cx="510" cy="132" r="12" fill="#6fbf73"/>
+<rect y="270" width="640" height="14" fill="#b98a5a"/><rect y="284" width="640" height="26" fill="#9c6f45"/><rect x="290" y="258" width="110" height="14" rx="4" fill="#c9d4dc"/><path d="M330 258v-26h16" stroke="#8aa0b0" stroke-width="5" fill="none"/>
+<circle class="bub" cx="315" cy="256" r="6" fill="#fff"/><circle class="bub" style="animation-delay:.8s" cx="345" cy="258" r="8" fill="#fff"/><circle class="bub" style="animation-delay:1.5s" cx="372" cy="256" r="5" fill="#fff"/>
+<ellipse cx="430" cy="266" rx="22" ry="4" fill="#fff"/><ellipse cx="430" cy="260" rx="22" ry="4" fill="#fff"/><ellipse cx="430" cy="254" rx="22" ry="4" fill="#fff"/>
+${S(255,218,'her',FH,'<g class="stk">'+L(0,28,24,52,'her','wash')+L(0,28,-8,52,'her')+'</g>',L(0,62,-8,92,'her')+L(0,62,8,92,'her'))}${S(500,218,'him',FM,L(0,28,-24,50,'him')+L(0,28,8,52,'him'),L(0,62,-8,92,'him')+L(0,62,8,92,'him'))}</g>
+<g class="mvs sL"><rect width="640" height="360" fill="#e9f0ff"/><rect y="310" width="640" height="50" fill="#cfd8e8"/>
+<rect x="50" y="160" width="130" height="150" rx="10" fill="#dfe6ee"/><rect x="62" y="172" width="106" height="20" rx="4" fill="#b9c6d4"/><circle cx="115" cy="245" r="40" fill="#aac4dc" stroke="#fff" stroke-width="7"/>
+<g class="drum"><circle cx="115" cy="245" r="30" fill="none"/><circle cx="100" cy="240" r="10" fill="#ffb3c7"/><circle cx="130" cy="252" r="11" fill="#7ab8ff"/><circle cx="116" cy="262" r="8" fill="#ffe08a"/></g>
+<path d="M440 212H620" stroke="#7d5a6a" stroke-width="3"/>${shirt(520,'#ffb3c7')}${shirt(560,'#7ab8ff')}${shirt(600,'#ffe08a')}
+<rect x="318" y="268" width="38" height="26" rx="4" fill="#c89b5f"/><ellipse cx="337" cy="268" rx="15" ry="5" fill="#ffb3c7"/>
+${S(300,218,'him',FM,L(0,28,22,52,'him')+L(0,28,-17,50,'him'))}${S(455,218,'her',FH,L(0,28,22,-6,'her')+L(0,28,-14,52,'her'))}</g>
+<g class="mvs sD"><rect width="640" height="360" fill="#cfeaff"/><rect x="330" y="70" width="290" height="215" fill="#ffe8a3"/>
+<rect x="350" y="84" width="250" height="40" rx="6" style="fill:var(--her)"/><text x="475" y="111" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">SUPER MART</text>
+<rect x="445" y="180" width="70" height="105" fill="#bfe3ff" stroke="#fff" stroke-width="4"/><rect x="350" y="180" width="80" height="60" fill="#bfe3ff"/><rect x="530" y="180" width="70" height="60" fill="#bfe3ff"/>
+<rect y="285" width="640" height="75" fill="#6b6b76"/><path d="M0 325H640" stroke="#fff" stroke-width="4" stroke-dasharray="24 18"/>
+<g class="walk walking"><g class="bob">${S(60,196,'her',FH,L(0,28,-14,48,'her')+L(0,28,16,46,'her'))}${bag(66,238)}</g><g class="bob" style="animation-delay:.25s">${S(150,196,'him',FM,L(0,28,-14,48,'him')+L(0,28,16,46,'him'))}${bag(156,238)}</g></g></g>
+<g class="mvs sN"><rect width="640" height="360" fill="#0c1030"/>${stars}<circle cx="545" cy="68" r="24" fill="#fff6d6"/><circle cx="556" cy="62" r="22" fill="#0c1030"/>
+<g class="shoot"><path d="M470 40l36 20" stroke="#fff" stroke-width="3" stroke-linecap="round"/></g>
+<ellipse cx="320" cy="430" rx="520" ry="150" fill="#16352c"/><rect x="170" y="268" width="320" height="64" rx="6" fill="#7a4d6b"/>
+<g class="stk">${L(249,288,315,288,'her')}${L(315,288,352,288,'her')}${L(249,316,315,316,'him')}${L(315,316,352,316,'him')}${L(285,288,285,316,'her')}</g>
+<circle cx="230" cy="288" r="19" fill="${FH}" stroke="#fff" stroke-width="3"/><circle cx="230" cy="316" r="19" fill="${FM}" stroke="#fff" stroke-width="3"/></g>
+${bed(1)}
+<g class="mvs sE"><rect width="640" height="360" fill="#2a1330"/><text x="320" y="165" text-anchor="middle" font-size="34" fill="#fff" font-family="Fraunces,Georgia,serif">to be continued…</text><text x="320" y="212" text-anchor="middle" font-size="22" fill="#ffc46b">in all the years to come 💌</text></g>`;
+const sc=[...svg.querySelectorAll('.mvs')];
+const show=i=>sc.forEach((g,j)=>g.classList.toggle('on',i===j));
+let timers=[],ac=null,snd=false,mode='none',loopT=null;
+const at=(t,f)=>timers.push(setTimeout(f,t*1000));
+const setM=()=>{};
+function play(){
+ timers.forEach(clearTimeout);timers=[];btn.style.display='none';
+ sc.forEach(g=>g.classList.remove('on','dnd','cud'));void svg.getBoundingClientRect();
+ bar.style.transition='none';bar.style.width='0';void bar.offsetWidth;bar.style.transition='width 58.5s linear';bar.style.width='100%';
+ [[.05,0],[13.5,1],[20.5,2],[27,3],[33.5,4],[40.5,5],[47.5,6],[55.5,7]].forEach(([t,i])=>at(t,()=>show(i)));
+ at(3.5,()=>sc[0].classList.add('cud'));at(8,()=>{sc[0].classList.remove('cud');sc[0].classList.add('dnd')});
+ at(48.5,()=>sc[6].classList.add('dnd'));
+ at(58.5,()=>{btn.textContent='↺ watch again';btn.style.display='block'});
+}
+btn.onclick=play;
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();play()}},{threshold:.6}).observe(cine);
+})();
+</script>
+</body></html>
